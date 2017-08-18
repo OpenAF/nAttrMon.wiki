@@ -19,3 +19,18 @@ $ch("warns").set({ title: w.title }, w);
 $ch("warns").createRemote("http://user:password@nattrmon.server:port/chs/warns");
 $ch("warns").unset({ title: "The attribute I want to remove" });
 ````
+
+* Using the nAttrMon snapshot file with restart keeping everything else:
+
+  1. Stop nAttrMon
+  2. On the config folder move/rename nattrmon.snapshot to nattrmon.gz
+  3. Gunzip nattrmon.gz and edit
+  4. Remove the warning entry you want (be careful to still leave a valid JSON file)
+  5. Gzip nattrmon and move/rename back again to nattrmon.snapshot
+  6. Start nAttrMon
+
+* Using the nAttrMon snapshot file with restart losing all the snapshot:
+
+  1. Stop nAttrMon
+  2. On the config folder delete nattrmon.snapshot
+  3. Start nAttrMon
