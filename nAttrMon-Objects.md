@@ -12,12 +12,12 @@ The following is a list of the current objects base for Inputs, Outputs and Vali
 | Input | nInput_FilesystemCount | OS | Per filepath and filename regular expression filter, returns the total count and size, the min, max and avg size of existing files, the date of the newest file and oldest file. |
 | Input | nInput_IMMemory | RAID | Returns the current RAID instance reported IM memory. |
 | Input | nInput_LogErrorAgg | OS | Given a regular expression pattern returns the number of occurrences of that pattern in specific files (useful to aggregate the count of Java exceptions on a log file, for example).  |
-| Input | nInput_OSInfo | | |
-| Input | nInput_RAIDMemory | | |
-| Input | nInput_RunningFlows | | |
-| Input | nInput_Semaphores | | |
-| Input | nInput_Sessions | | |
-| Input | nInput_Shell | | |
+| Input | nInput_OSInfo | OS | Returns the operating system load, load average, free, swap and commit memory. |
+| Input | nInput_RAIDMemory | RAID | Returns the current RAID instance reported memory. |
+| Input | nInput_RunningFlows | RAID | Returns the current BPM running flows. |
+| Input | nInput_Semaphores | RAID | Returns the current BPM semaphores values. |
+| Input | nInput_Sessions | RAID | Returns the current sessions list for a RAID instance. |
+| Input | nInput_Shell | OS | Executes and returns the output of a shell command (parsing or not the output as JSON). |
 | Output | nOutput_EmailWarnings | | |
 | Output | nOutput_H2 | | |
 | Output | nOutput_HTTP | | |
