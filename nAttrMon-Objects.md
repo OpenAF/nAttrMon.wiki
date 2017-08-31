@@ -18,13 +18,13 @@ The following is a list of the current objects base for Inputs, Outputs and Vali
 | Input | nInput_Semaphores | RAID | Returns the current BPM semaphores values. |
 | Input | nInput_Sessions | RAID | Returns the current sessions list for a RAID instance. |
 | Input | nInput_Shell | OS | Executes and returns the output of a shell command (parsing or not the output as JSON). |
-| Output | nOutput_EmailWarnings | | |
-| Output | nOutput_H2 | | |
-| Output | nOutput_HTTP | | |
-| Output | nOutput_HTTP_JSON | | |
-| Output | nOutput_Log | | |
-| Output | nOutput_Oracle | | |
-| Output | nOutput_Stdout | | |
+| Output | nOutput_EmailWarnings | Output Warning | If there is any new level HIGH warning it will send an email with it. |
+| Output | nOutput_H2 | Output History | Records the attribute values and warnings on a H2 database. |
+| Output | nOutput_HTTP | Output HTTP | Provides a minimal HTTP interface to check attribute values, warnings and output history (if activated). |
+| Output | nOutput_HTTP_JSON | Output HTTP | Provides a JSON full dump of the current attribute, attribute values and warnings. |
+| Output | nOutput_Log | Output Log | Outputs the current attribute values into a text log file. |
+| Output | nOutput_Oracle | Output History | Records the attribute values and warnings on a Oracle database. |
+| Output | nOutput_Stdout | Output Log | Outputs the current attribute values into the stdout. |
 | Validation | nValidation_AFPing | | |
 | Validation | nValidation_Semaphores | | |
 | Validation | nValidation_Yellows | | |
