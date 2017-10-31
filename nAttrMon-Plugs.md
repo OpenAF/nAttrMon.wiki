@@ -13,3 +13,5 @@ nAttrMon plugs are a basic unit to add inputs, outputs and validations to nAttrM
 | _exec_ | String | No | The OpenAF execution code to execute this plug. This should be a function (if in JSON format) or it will be wrapped on a function (if in YAML format) with the arguments scope and args (for validations warns is also provided). | 
 | _execArgs_ | Map | No | A custom arguments map to be passed to the execution. Usually used with execFrom when the execution is not included on the plug. |
 | _execFrom_ | String | No | Name of nAttrMon object to be used for execution. Do control the necessary arguments with execArgs | 
+
+Check out some examples of use in the [YAML examples](/YAML-examples) page.
