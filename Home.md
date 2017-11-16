@@ -1,5 +1,9 @@
 Welcome to the openaf-nattrmon wiki!
 
+# Introduction
+
+* [nAttrMon folder structure](nAttrMon-folder-structure)
+
 # Adding plugs
 
 * [Generic plugs parameters](nAttrMon-Plugs)
