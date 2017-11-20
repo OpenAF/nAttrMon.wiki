@@ -4,6 +4,12 @@
 
 ### How to force the cleaning of a warning
 
+----
+
+This functionality is now provided directly on the ops channel, check [output channels description](nAttrMon-nOutput-Channels).
+
+----
+
 If you have the nAttrMon internal warnings channels (nattrmon::warnings) exposed (see nOutput_Channels) with the right permissions you can clean a warning in two ways:
 
 * Clean way through an openaf-console:
