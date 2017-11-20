@@ -1,4 +1,4 @@
-nAttrMon YAML based Inputs, Output or Validations can be created in the same folders as the regular JS based Inputs, Outputs and Validations.
+nAttrMon YAML/JSON based Inputs, Output or Validations can be created in the same folders as the regular JS based Inputs, Outputs and Validations.
 
 # Some examples:
 

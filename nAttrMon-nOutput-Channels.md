@@ -53,7 +53,7 @@ This operation will return a map with: inputs, outputs and validations. Each ent
 |:----------- |:------- |
 | "rw"        | ```$ch("ops").set("reload", { file: "inputs/12.myInput.yaml" });``` |
 
-This operation will allow you to reload a plug within certain limitations (listed below). The plug file can, of course, be in yaml or javascript formats.
+This operation will allow you to reload a plug within certain limitations (listed below). The plug file can, of course, be in yaml/json or javascript formats.
 
 Limitations to which plugs can be reloaded:
 
