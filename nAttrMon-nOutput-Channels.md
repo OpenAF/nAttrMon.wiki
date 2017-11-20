@@ -1,7 +1,7 @@
 This output exposes nAttrMon internal channels and data externally (configurable to what should be read-only or read-write/execution permissions). 
 
 | execArgs | Type | Mandatory | Description | 
-| -------- | ---- | --------- | ----------- |
+| -------- | ---- | --------- |:----------- |
 | port | Number | No | Forces the channels expose port. If omitted defaults to the current httpd object (e.g. usually port 8090) or creates a new one in port 17878. |
 | cAuth | Map | No | Provides a list of login, password and corresponding permissions to access the channels | 
 
@@ -27,7 +27,7 @@ output:
 # Ops channel
 
 | URL | Permissions | Example | 
-| --- | ----------- | ------- |
+|:--- |:----------- |:------- |
 | http://my.host:8090/chs/ops | You will need "rw" permissions to use this channel | ``` $ch("ops").createRemote("http://my.host:8090/chs/ops"); ``` | 
 
 This channel provides access useful operational operations to manage a running nAttrMon:
@@ -42,7 +42,7 @@ This channel provides access useful operational operations to manage a running n
 ## List
 
 | Permissions | Example |
-| ----------- | ------- | 
+|:----------- |:------- | 
 | "r"         | ```$ch("ops").get("list");``` |
 
 This operation will return a map with: inputs, outputs and validations. Each entry has an associated array with the sorted list of active plugs.
@@ -50,7 +50,7 @@ This operation will return a map with: inputs, outputs and validations. Each ent
 ## Reload
 
 | Permissions | Example |
-| ----------- | ------- |
+|:----------- |:------- |
 | "rw"        | ```$ch("ops").set("reload", { file: "inputs/12.myInput.yaml" });``` |
 
 This operation will allow you to reload a plug within certain limitations (listed below). The plug file can, of course, be in yaml or javascript formats.
@@ -65,8 +65,8 @@ Limitations to which plugs can be reloaded:
 ## Test/Run
 
 | Permissions | Example |
-| ----------- | ------- |
-| "rw"        | ```$ch("ops").set("test", { type: "inputs", name: "My test input" });```<br>```$ch("ops").set("run", { type: "validations", name: "My test validation" });``` |
+|:----------- |:------- |
+| "rw"        | ```$ch("ops").set("test", { type: "inputs", name: "My test input" });```<br>```$ch("ops").set("run", { type: "validations", name: "My test validation" });``` |
 
 These operations let you test or run any plug ad-hoc without considering the schedule time to run. The *test* operation will run the plug in nAttrMon and just return the generated output without affecting the current/last attribute values or warnings. The *run* operation will go a step forward and will affect the current & last attributes values (if an input) or warnings (if a validation).
 
@@ -75,7 +75,7 @@ Use the *list* operation to get a list of the names you case with these operatio
 ## Clear an attribute
 
 | Permissions | Example | 
-| ----------- | ------- |
+|:----------- |:------- |
 | "rw"        | ```$ch("ops").set("clearAttribute", { name: "My attribute" });``` | 
 
 This operation will clear the corresponding attribute from the current list of attributes, current values and last values. Use this to clear any old attribute that you no longer want nAttrMon to keep track. If the attribute is returned again by an input plug it will be registered again.
@@ -83,7 +83,7 @@ This operation will clear the corresponding attribute from the current list of a
 ## Close a warning
 
 | Permissions | Example | 
-| ----------- | ------- | 
+|:----------- |:------- | 
 | "rw" | ```$ch("ops").set("closeWarning", { title: "Warning title", force: false });``` |
 
 The close warning operation will do one of two things depending of the value of the parameter force:
@@ -94,7 +94,7 @@ The close warning operation will do one of two things depending of the value of 
 ## Close all warnings
 
 | Permissions | Example |
-| ----------- | ------- | 
+|:----------- |:------- | 
 | "rw" | ```$ch("ops").set("closeAllWarnings", { force: false });``` |
 
 This operation is equivalent to the close warning operation but will apply to all existing warnings in nAttrMon.
@@ -102,7 +102,7 @@ This operation is equivalent to the close warning operation but will apply to al
 # Current values 
 
 | URL | Permissions | Example | 
-| --- | ----------- | ------- |
+|:--- |:----------- |:------- |
 | http://my.host:8090/chs/cvals | "r" or "rw" | ``` $ch("cvals").createRemote("http://my.host:8090/chs/cvals"); ``` | 
 
 This channel provides access to the current attribute values.
@@ -110,7 +110,7 @@ This channel provides access to the current attribute values.
 # Last values 
 
 | URL | Permissions | Example | 
-| --- | ----------- | ------- |
+|:--- |:----------- |:------- |
 | http://my.host:8090/chs/lvals | "r" or "rw" | ``` $ch("cvals").createRemote("http://my.host:8090/chs/lvals"); ``` | 
 
 This channel provides access to the last attribute values.
@@ -118,18 +118,16 @@ This channel provides access to the last attribute values.
 # Attributes
 
 | URL | Permissions | Example | 
-| --- | ----------- | ------- |
+|:--- |:----------- |:------- |
 | http://my.host:8090/chs/attrs | "r" or "rw" | ``` $ch("cvals").createRemote("http://my.host:8090/chs/attrs"); ``` | 
 
 This channel provides access to the current attributes list.
 [TOC]
 
-----
-
 # Warnings
 
 | URL | Permissions | Example | 
-| --- | ----------- | ------- |
+|:--- |:----------- |:------- |
 | http://my.host:8090/chs/warns | "r" or "rw" | ``` $ch("cvals").createRemote("http://my.host:8090/chs/warns"); ``` | 
 
 This channel provides access to the current warnings list.
@@ -137,7 +135,8 @@ This channel provides access to the current warnings list.
 # Plugs
 
 | URL | Permissions | Example | 
-| --- | ----------- | ------- |
+|:--- |:----------- |:------- |
 | http://my.host:8090/chs/plugs | "r" | ``` $ch("cvals").createRemote("http://my.host:8090/chs/plugs"); ``` | 
 
 This channel provides access to the current plugs list.
+
