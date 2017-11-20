@@ -25,6 +25,7 @@ The following is a list of the current objects base for Inputs, Outputs and Vali
 | Output | nOutput_Log | Output Log | Outputs the current attribute values into a text log file. |
 | Output | nOutput_Oracle | Output History | Records the attribute values and warnings on a Oracle database. |
 | Output | nOutput_Stdout | Output Log | Outputs the current attribute values into the stdout. |
+| Output | [nOutput_Channels](nAttrMon-nOutput-Channels) | Output Channels | Exposes several OpenAF channels with attributes, values, warnings and plugs plus access to operational functionality. |
 | Validation | nValidation_AFPing | | |
 | Validation | nValidation_Semaphores | | |
 | Validation | nValidation_Yellows | | |
