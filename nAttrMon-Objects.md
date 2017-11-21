@@ -1,5 +1,7 @@
 # nAttrMon Objects
 
+## Current objects
+
 The following is a list of the current objects base for Inputs, Outputs and Validations:
 
 | Type | Name | Category | Description |
@@ -29,3 +31,102 @@ The following is a list of the current objects base for Inputs, Outputs and Vali
 | Validation | nValidation_AFPing | | |
 | Validation | nValidation_Semaphores | | |
 | Validation | nValidation_Yellows | | |
+
+## Object templates
+
+### Input object 
+
+To build an input object follow the following javascript template:
+
+````javascript
+/**
+ * <odoc>
+ * <key>nattrmon.nInput_MyInput(aMap)</key>
+ * aMap is composed of:\
+ *   - keys  (the key of the objects to refer to)
+ *   - chKey (the channel name for the keys of objects to refer to)
+ *   - attrTemplate (a string template for the name of the attribute using {{name}})
+ * </odoc>
+ */
+var nInput_MyInput = function(aMap) {
+    this.params = aMap;
+	if (isUnDef(this.params.myMandatoryArg)) this.params.myMandatoryArg = "something";
+
+	nInput.call(this, this.input);
+}
+inherit(nInput_MyInput, nInput);
+
+nInput_MyInput.prototype.input = function(scope, args) {
+    var ret = {};
+    var attrname = templify(this.params.attrTemplate, { name: this.params.name });
+
+    ret[attrname] = runSomething();
+
+    return ret;
+}
+````
+
+### Validation object
+
+To build a validation object follow the following javascript template:
+
+````javascript
+/**
+ * <odoc>
+ * <key>nattrmon.nValidation_MyValidation(aMap)</key>
+ * aMap is composed of:\
+ *   - warnTemplate (a string template for the warning title using {{title}})
+ *   - warnDescTemplate (a string template for the warning description {{title}})
+ * </odoc>
+ */
+var nValidation_MyValidation = function(aMap) {
+    this.params = aMap;
+	if (isUnDef(this.params.myMandatoryArg)) this.params.myMandatoryArg = "something";
+
+	nValidation.call(this, this.validation);
+}
+inherit(nValidation_MyValidation, nValidation);
+
+nValidation_MyValidation.prototype.validate = function(scope, args) {
+    var ret = [];
+    var title = templify(this.params.warnTemplate);
+    var description = templify(this.params.warnDescTemplate);
+
+    if (somethingIsWrong)
+        ret.push(new nWarning(nWarning.LEVEL_HIGH, title, descripiton));
+    else
+        this.closeWarning(title);
+
+    ret.push(new nWarning(nWarning.LEVEL_INFO, "A information", "Just for fyi..."));
+
+    return ret;
+}
+````
+
+### Output object
+
+To build an output object follow the following javascript template:
+
+````javascript
+/**
+ * <odoc>
+ * <key>nattrmon.nOutput_MyOutput(aMap)</key>
+ * aMap is composed of:\
+ *   - inclusionList (a list of attributes to include)
+ *   - chInclusionList (a channel name with attributes to include)
+ * </odoc>
+ */
+var nOutput_MyOutput = function(aMap) {
+    this.params = aMap;
+	if (isUnDef(this.params.myMandatoryArg)) this.params.myMandatoryArg = "something";
+
+	nOutput.call(this, this.output);
+}
+inherit(nOutput_MyOutput, nOutput);
+
+nOutput_MyOutput.prototype.output = function(scope, args) {
+    for(key in scope.getCurrentValues()) {
+        ...
+    }
+}
+````
