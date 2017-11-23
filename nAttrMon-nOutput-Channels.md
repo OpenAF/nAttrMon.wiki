@@ -61,6 +61,7 @@ Limitations to which plugs can be reloaded:
 * *.init.js or any other plug that provides global object initialization should _not_ be reloaded since this operation won't close existing definitions.
 * Only plug file definitions from the config folder can be reloaded.
 * Only reload for testing proposes. On production configurations it's safer to just restart nAttrMon.
+* timePeriod, cron, waitForFinish and onlyOnEvent of a plug won't change until a restart is performed.
 
 ## Test/Run
 
