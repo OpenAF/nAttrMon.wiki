@@ -9,6 +9,7 @@ The following is a list of the current objects base for Inputs, Outputs and Vali
 | Input | nInput_AFPing | RAID | Executes the RAID Ping AF operation to determine if an instance is responsive. |
 | Input | nInput_CBPMSemaphores | RAID | Checks the values of RAID's instance semaphores. |
 | Input | nInput_DB | DB | Executes a SQL query and returns the result as input. |
+| Input | [nInput_EndPoints](nAttrMon-nInput-EndPoints) | OS | Test for reachability/expected availability of HTTP(s) URLs or TCP ports. |
 | Input | nInput_FMSRuleStatus | RAID | Gets each RAID FMS engine rule status (active, inactive, inactive by anti-flooding) |
 | Input | nInput_Filesystem | OS | Per unix mount point gets the total, used, free and % used space and inode totals. |
 | Input | nInput_FilesystemCount | OS | Per filepath and filename regular expression filter, returns the total count and size, the min, max and avg size of existing files, the date of the newest file and oldest file. |
