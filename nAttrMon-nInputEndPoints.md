@@ -11,12 +11,15 @@ input:
    onlyOnEvent  : true
    execFrom     : nInput_EndPoints
    execArgs     :
+
       urls  :
+
         APIs/Weather location:
            url                : http://www.metaweather.com/api/location/search/?query=Lisbon
            responseCode       : 200
            responseContentType: application/json
            responseRegExp     : Lisbon
+
         APIs/Test put:
            debug              : true
            url                : https://httpbin.org/put
@@ -25,11 +28,14 @@ input:
            responseJsonMatch  : 
               headers:
                 Connection: close
+
       ports  :
+
         APIs/Weather API port:
            address            : www.metaweather.com
            port               : 80
            timeout            : 2000
+
         APIs/Test port:
            address            : httpbin.org
            port               : 443
