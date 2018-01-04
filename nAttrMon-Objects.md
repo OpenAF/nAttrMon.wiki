@@ -1,5 +1,3 @@
-# nAttrMon Objects
-
 ## Current objects
 
 The following is a list of the current objects base for Inputs, Outputs and Validations:
