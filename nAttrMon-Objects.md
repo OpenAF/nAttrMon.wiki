@@ -32,6 +32,7 @@ The following is a list of the current objects base for Inputs, Outputs and Vali
 | Validation | nValidation_AFPing | | |
 | Validation | nValidation_Semaphores | | |
 | Validation | nValidation_Yellows | | |
+| Validation | [nValidation_Generic](nAttrMon-nValidation-Generic) | Validation Generic | Simple generic validation for an attribute or any set of attribute patterns. |
 
 ## Object templates
 
