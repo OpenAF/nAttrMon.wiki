@@ -1,5 +1,3 @@
-# nAttrMon warnings
-
 ## Operational tips&tricks
 
 ### How to force the cleaning of a warning
