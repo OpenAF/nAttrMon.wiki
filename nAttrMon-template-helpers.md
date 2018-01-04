@@ -1,0 +1,8 @@
+Throughout nAttrMon you can use OpenAF's template functionality (ow.template based on Handlebars) for which nAttrMon registers some Handlebars helpers to access internal nAttrMon data as described on the following table:
+
+| Helper | Usage example | Description |
+|:-------|:--------------|:------------|
+| attr | ````{{attr 'Cat/Attr' 'name'}}````<br>````{{attr 'Cat/Attr' 'category[0]'}}```` | Access any attribute entry by name (accessing the nattrmon::attrs channel). This will result in a map with: name, description, type, category, lastcheck, simplename and tags. As a second parameter its possible to access a specific entry. |
+| cval | ````{{cval 'Cat/Attr' 'val.region'}}````<br>````{{cval 'Cat/Attr' 'val[2].REGION'}}```` | Access any current value attribute entry by name (accessing the nattrmon::cvals channel). This will result in a map with: name, val and date. As a second parameter its possible to access a specific entry. |
+| lval | ````{{cval 'Cat/Attr' 'val.region'}}````<br>````{{cval 'Cat/Attr' 'val[2].REGION'}}```` | Access any last value attribute entry by name (accessing the nattrmon::lvals channel). This will result in a map with: name, val and date. As a second parameter its possible to access a specific entry. | 
+| warn | ````{{warn 'A warn title' 'level'}}```` | Access any warning entry by title (accessing the nattrmon::warns channel). This will result in a map with: level, title, description, lastupdate, createdate and notified. As a second parameter its possible to access a specific entry. |
