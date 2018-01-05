@@ -26,7 +26,7 @@ validation:
 ## Description of execArgs
 
 | execArgs | Type | Mandatory | Description |
-|:---------|------|-----------|:------------|
+|:---------|:----:|:---------:|:------------|
 | checks | Array | Yes | An array of warnings to create or close base on the evaluation of an attribute or pattern of attribute names | 
 | checks.attribute | String | Yes (if not defined checks.attrPattern) | The complete attribute name |
 | checks.attrPattern | RegExp | Yes (if not defined checks.attribute) | A regular expression to match attribute names |
