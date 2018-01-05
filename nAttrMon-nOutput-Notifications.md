@@ -1,4 +1,4 @@
-This output sends push notifications (using https://pushover.net) upon match with a specific warning or warnings.
+This output sends push notifications (using https://pushover.net) upon match with a specific warning or warnings. 
 
 **Note:** this plug requires the Notifications opack. Install it using "opack install notifications"
 
@@ -27,7 +27,7 @@ output:
 | execArgs | Type | Mandatory | Description |
 |:---------|:----:|:---------:|:------------|
 | APIToken | String | Yes | The API token provided by pushover.net |
-| notifications | Array | Yes | An array of warnings descriptions that will trigger a notification |
+| notifications | Array | Yes | An array of warnings descriptions that will trigger a notification (once successfully sent the warning will be set to indicate that) |
 | notifications.warnLevel | String | No | The warning level to match an existing warning (if not defined defaults to HIGH) |
 | notifications.warnTitle | RegExp | No | A regular expression to match existing warning titles (if not defined defaults to all titles) |
 | notifications.userID | String | Yes | The user id provided by pushover.net |
