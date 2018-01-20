@@ -5,7 +5,6 @@ Example of use of the execArgs:
 ```yaml
 input: 	
    name         : Input EndPoints test
-   timeInterval : 60000
    cron         : @hourly
    waitForFinish: true
    onlyOnEvent  : true
