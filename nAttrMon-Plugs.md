@@ -14,4 +14,4 @@ nAttrMon plugs are a basic unit to add inputs, outputs and validations to nAttrM
 | _execArgs_ | Map | No | A custom arguments map to be passed to the execution. Usually used with execFrom when the execution is not included on the plug. |
 | _execFrom_ | String | No | Name of nAttrMon object to be used for execution. Do control the necessary arguments with execArgs | 
 
-Check out some examples of use in the [YAML examples](/Examples) page.
+Check out some examples of use in the [examples](Examples) page.
