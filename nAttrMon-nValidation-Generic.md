@@ -40,7 +40,7 @@ validation:
 
 | Template entry | Description |
 |:---------------|:------------|
-| {{value}} | The current attribute value (you can use {{value.c}} to access a specific map entry) | 
+| {{value}} | The current attribute value (you can use {{value.c}} to access a specific map entry). If the attribute is an array it will have each array entry in several evaluations. | 
 | {{name}} | The name of the attribute |
 | {{dateAgo.seconds}} | If current attribute is a date how many seconds ago it was. |
 | {{dateAgo.minutes}} | If current attribute is a date how many minutes ago it was. |
@@ -51,5 +51,6 @@ validation:
 | {{modifiedAgo.hours}} | How many hours ago the attribute value changed. |
 | {{modifiedAgo.days}} | How many days ago the attribute value changed. |
 | {{dateModified}} | The date when the attribute was modified. |
+| {{originalValue}} | The current original attribute value. Even if the attribute value is an array it will return the original array. |
 
 You can also use [nAttrMon generic template helpers](nAttrMon-template-helpers) to access other attribute values, previous attribute values, etc...
