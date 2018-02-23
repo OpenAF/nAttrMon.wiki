@@ -3,7 +3,9 @@ This output exposes nAttrMon internal channels and data externally (configurable
 | execArgs | Type | Mandatory | Description | 
 | -------- | ---- | --------- |:----------- |
 | port | Number | No | Forces the channels expose port. If omitted defaults to the current httpd object (e.g. usually port 8090) or creates a new one in port 17878. |
-| cAuth | Map | No | Provides a list of login, password and corresponding permissions to access the channels | 
+| local | Map | No | Provides a list of login, password and corresponding permissions to access the channels | 
+| cAuth | Map | No | Equal no local (to be deprecated in the future) |
+| custom | String | No | Function that receives 4 arguments: u (user), p (password), s (HTTPd server object) and r (request map). If it returns true the user is authenticated, if returns false or fails the user is not authenticated. |
 
 Example of use of the execArgs:
 
@@ -20,9 +22,42 @@ output:
          change:
             p: me
             m: rw
+output:
+   name         : Output Channels
+   description  : >
+    Provides, on the same nOutput_HTTPJSON or nOutput_HTTP port or other, access to the nAttrMon specific OpenAF channels like: /chs/ops,
+    /chs/cvals, /chs/pvals and /chs/attr.
+   execFrom     : nOutput_Channels
+   execArgs     :
+      local:
+        nattrmon: 
+          p: nattrmon
+          m: r
+        change:
+          p: me 
+          m: rw
+#      custom: |
+#        // Custom has priority over local. Comment the entry you won't use.
+#        //
+#        // u - user
+#        // p - password
+#        // s - server object
+#        // r - request object (e.g. uri, method, header["remote-addr"], header["user-agent"], ...)
+#         
+#        if (u == "nattrmon" && p == "nattrmon") return true;
+#
+#        try {
+#          new ow.server.ldap("ldap://my.auth.ldap:389", u + "@my.domain", p);
+#          return true;
+#        } catch(e) {
+#          tlogErr("AUDIT | {{user}} authentication refused ({{message}}).", { user: u, message: e.message });
+#        }
+#
+#        return false;
 ``` 
 
-*Note: As usual, passwords can be encrypted.*
+*Note 1: As usual, passwords can be encrypted.*
+*Note 2: In the custome function r.uri can be used to determine which channel is being accessed.*
 
 # Ops channel
 
