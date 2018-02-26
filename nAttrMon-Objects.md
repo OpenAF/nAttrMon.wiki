@@ -18,7 +18,7 @@ The following is a list of the current objects base for Inputs, Outputs and Vali
 | Input | nInput_RunningFlows | RAID | Returns the current BPM running flows. |
 | Input | nInput_Semaphores | RAID | Returns the current BPM semaphores values. |
 | Input | nInput_Sessions | RAID | Returns the current sessions list for a RAID instance. |
-| Input | nInput_Shell | OS | Executes and returns the output of a shell command (parsing or not the output as JSON). |
+| Input | [nInput_Shell](nAttrMon-nInput-Shell) | OS | Executes and returns the output of a shell command (parsing or not the output as JSON). |
 | Output | [nOutput_DSV](nAttrMon-nOutput-DSV) | Output DSV | Outputs a specific set of attributes or warnings to DSV/CSV files per date with automatic housekeeping. | 
 | Output | nOutput_EmailWarnings | Output Warning | If there is any new level HIGH warning it will send an email with it. |
 | Output | nOutput_H2 | Output History | Records the attribute values and warnings on a H2 database. |
