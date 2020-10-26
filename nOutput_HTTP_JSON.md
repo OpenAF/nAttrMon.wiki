@@ -1,4 +1,4 @@
-# nOutput HTTP <a href="/"><img align="right" src="images/logo.png"></a>
+# nOutput HTTP JSON <a href="/"><img align="right" src="images/logo.png"></a>
 This output exposes a simple json object attributes, warnings, history (if available) and internal stats.
 
 | execArgs | Type | Mandatory | Description | 
