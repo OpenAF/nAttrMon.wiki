@@ -8,6 +8,8 @@ Note: It depends on also including nOutput_HTTP_JSON as the UI content is render
 | host | String | No | If *port* was used you can also specify the host network address to bind the network listener to. |
 | keyStore | String | No | Path to the secure key file to use for https. | 
 | keyPassword | String | No | Password for the secure key file (https) in encrypted or unencrypted format. |
+| audit | Boolean | No | Enables the auditing of all requests to the log file (default: true). |
+| auditTemplate | String | No | Enables the customization of the audit logging (_tbc: available variables_) |
 
 Note: nOutput_HTTP_JSON shares the same execArgs and the settings that will be valid will be those of the first one to load, on the outputs. 
 
